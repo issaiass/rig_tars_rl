@@ -60,6 +60,19 @@ Each build directory contains `rig-tars.bin`, `board_assets.bin`, and the ESP-ID
 
 The MuJoCo workspace includes the robot model, servo calibration data, behavior cloning and PPO training, and the deployed checkpoints. Its closed-loop evaluation compiles the same C controller and uses the same motion tables and recovery weights as the device. The export tool turns the final PPO checkpoint into the firmware's C weights. [Training and evaluation commands](tars_rl/README.md)
 
+<details open>
+<summary> <b>Walk Viewer and GIF</b></summary>
+
+Open TARS in the MuJoCo viewer and walk it with the firmware C controller, or save the walk as a GIF without a window.
+
+<p align="center">
+<img src = "tars_rl/doc/imgs/view_walk.gif?raw=true" width="480"/>
+</p>
+
+- Commands and options: [tars_rl/doc/view_walk.md](tars_rl/doc/view_walk.md)
+
+</details>
+
 ## Repository
 
 | Path | Contents |

@@ -61,3 +61,20 @@ python firmware/gen_motions.py --out ../main/boards/tars --check
 python rl/walk_cma_cal.py fwd --gens 60 --pop 28 --procs 8 \
     --x0 data/walk_cma/fwd_v4.npy --sigma 0.15 --tag _c1
 ```
+
+## walk viewer and GIF
+
+Open TARS in the MuJoCo viewer and walk it with the firmware C controller, or save the walk as a GIF without a window. Commands and options are in [doc/view_walk.md](doc/view_walk.md).
+
+Load the TARS model without walking:
+
+```bash
+uv run python -m mujoco.viewer --mjcf=model/tars.xml
+```
+
+Walk in the viewer, or save a GIF:
+
+```bash
+uv run python rl/view_walk.py
+uv run python rl/view_walk.py --gif doc/imgs/view_walk.gif --T 10
+```

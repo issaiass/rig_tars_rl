@@ -3,3 +3,4 @@
 /runs/
 /media/
 /firmware/generated/
+/.ruff_cache/
