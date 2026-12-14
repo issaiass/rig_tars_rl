@@ -34,7 +34,8 @@ def _init_worker():
     c_in_loop.build = lambda: None                         # the parent compiled the C controller once
 
 
-STRESS = {                                                 # conditions NOT seen in training (applied on top of the calibrated plant)
+STRESS = {                                                 # applied on top of the calibrated plant. 'weak' lies inside the training range
+                                                            # (training draws tau 0.80-1.0 on 25% of cal episodes); slow, com and comb lie outside it
     'none': {},
     'weak': dict(tau_range=(0.80, 0.95)),                                    # servo torque 20-35 % lower (low battery)
     'slow': dict(cmd_delay_ms=32.0, cmd_delay_jitter_ms=6.0, imu_lag_samples=3, imu_lag_jitter=1),    # twice the command delay, 3 IMU samples old

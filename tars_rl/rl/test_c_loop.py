@@ -78,6 +78,7 @@ if __name__ == '__main__':
     ap.add_argument('--back', default=None)
     ap.add_argument('--turn', default=None)
     ap.add_argument('--turnr', default=None)
+    ap.add_argument('--getup_mode', type=int, default=0, help='0 keyframes, 1 network on attempts 1 and 3, 2 network only')
     ap.add_argument('--cmd', default='20,0', help='vx,vyaw in servo counts')
     a = ap.parse_args()
     if a.mode == 'walk':
@@ -89,6 +90,8 @@ if __name__ == '__main__':
               f'mean progress along heading {np.mean([r["dx"] for r in res])*100:.0f} cm (no-fall episodes: {np.mean([r["dx"] for r in res if r["falls"]==0] or [0])*100:.0f} cm); upright time {np.mean([r["upright_frac"] for r in res])*100:.0f}%')
     elif a.mode == 'getup':
         ctl = make_ctl(None, a.files[0])
+        ctl.set_getup_mode(a.getup_mode)
+        print(f'getup_mode = {a.getup_mode}')
         for kind in ('back', 'front'):
             res = [run_episode(ctl, 6000 + k, 30.0, 'getup', init=dict(kind=kind, hip=(0, 0)), xml=a.xml) for k in range(a.n)]
             ok = [r for r in res if r['succ_t'] is not None]
